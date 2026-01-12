@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/* =====================================================
+   DELXAS DESIGN SYSTEM - "The Glass Terminal"
+   ===================================================== */
+
+:root {
+  /* Core Colors */
+  --obsidian: #050A14;
+  --obsidian-light: #0a1220;
+  --electric-blue: #2E5CFF;
+  --cyan: #00F0FF;
+  --cyan-dim: #00F0FF33;
+
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Glass Properties */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 12px;
+  --glass-blur-mobile: 8px;
+
+  /* Glow Effects */
+  --glow-blue: 0 0 20px rgba(46, 92, 255, 0.5);
+  --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-light: var(--obsidian-light);
+  --color-electric-blue: var(--electric-blue);
+  --color-cyan: var(--cyan);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --font-heading: var(--font-space-grotesk);
+  --font-body: var(--font-manrope);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* =====================================================
+   BASE STYLES
+   ===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-manrope, 'Manrope', system-ui, sans-serif);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =====================================================
+   GLASSMORPHISM UTILITIES
+   ===================================================== */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+/* Reduce blur on mobile for better performance */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(var(--glass-blur-mobile));
+    -webkit-backdrop-filter: blur(var(--glass-blur-mobile));
+  }
+}
+
+.glass-border-gradient {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 16px;
+}
+
+.glass-border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg,
+      rgba(46, 92, 255, 0.5) 0%,
+      rgba(0, 240, 255, 0.3) 50%,
+      rgba(46, 92, 255, 0.2) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* =====================================================
+   GLOW EFFECTS
+   ===================================================== */
+
+.glow-blue {
+  box-shadow: var(--glow-blue);
+}
+
+.glow-cyan {
+  box-shadow: var(--glow-cyan);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 20px rgba(46, 92, 255, 0.7), 0 0 40px rgba(46, 92, 255, 0.4);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.7), 0 0 40px rgba(0, 240, 255, 0.4);
+}
+
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
+
+.heading-hero {
+  font-family: var(--font-space-grotesk, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-section {
+  font-family: var(--font-space-grotesk, 'Space Grotesk', sans-serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/* =====================================================
+   BUTTON STYLES
+   ===================================================== */
+
+.btn-neon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  font-family: var(--font-space-grotesk, 'Space Grotesk', sans-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+  background: linear-gradient(135deg, var(--electric-blue) 0%, #1a3ab8 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--electric-blue) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-neon:hover::before {
+  opacity: 1;
+}
+
+.btn-neon:hover {
+  box-shadow: var(--glow-blue), var(--glow-cyan);
+  transform: translateY(-2px);
+}
+
+.btn-neon span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Touch device fallback - no hover state */
+@media (hover: none) {
+  .btn-neon:hover {
+    transform: none;
+  }
+
+  .btn-neon:active {
+    transform: scale(0.98);
+    box-shadow: var(--glow-blue);
+  }
+}
+
+/* =====================================================
+   SCROLLBAR STYLING
+   ===================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* =====================================================
+   TICKER ANIMATION
+   ===================================================== */
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-scroll {
+  animation: scroll-left 30s linear infinite;
+}
+
+/* Slower speed on mobile */
+@media (max-width: 768px) {
+  .ticker-scroll {
+    animation-duration: 45s;
+  }
+}
+
+/* =====================================================
+   HOLOGRAPHIC CARD EFFECT
+   ===================================================== */
+
+.holographic-card {
+  position: relative;
+  background: linear-gradient(135deg,
+      rgba(46, 92, 255, 0.1) 0%,
+      rgba(0, 240, 255, 0.05) 50%,
+      rgba(46, 92, 255, 0.1) 100%);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.holographic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg,
+      rgba(0, 240, 255, 0.5) 0%,
+      rgba(46, 92, 255, 0.3) 25%,
+      rgba(0, 240, 255, 0.2) 50%,
+      rgba(46, 92, 255, 0.3) 75%,
+      rgba(0, 240, 255, 0.5) 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.holographic-card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(46, 92, 255, 0.2),
+    0 0 80px rgba(0, 240, 255, 0.1);
+}
+
+/* Touch fallback */
+@media (hover: none) {
+  .holographic-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .holographic-card:active {
+    transform: scale(0.99);
+  }
+}
+
+/* Mobile blur reduction */
+@media (max-width: 768px) {
+  .holographic-card {
+    backdrop-filter: blur(var(--glass-blur-mobile));
+    -webkit-backdrop-filter: blur(var(--glass-blur-mobile));
+  }
+}
+
+/* =====================================================
+   SELECTION STYLING
+   ===================================================== */
+
+::selection {
+  background: var(--electric-blue);
+  color: white;
+}
